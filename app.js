@@ -1,5 +1,5 @@
 // Main App Router, State Management, Real-Time Synchronizer & Firebase Bridge
-import { drawWheel, animateSpin } from "./wheel.js";
+import { drawWheel, animateSpin } from "wheel.js";
 
 // Check if Firebase is available and configured
 const isMock = () => !window.firebaseConfigured;

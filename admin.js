@@ -1,5 +1,5 @@
 // Admin Operations & Management Logic Module
-import { drawWheel } from "./wheel.js";
+import { drawWheel } from "wheel.js";
 
 // Check if Firebase is available and configured, otherwise default to local mock storage
 const isMock = () => !window.firebaseConfigured;
