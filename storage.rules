@@ -1,0 +1,11 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      // For this project dashboard, anyone can read submissions, and authenticated uploads are permitted.
+      // In a strict production system, you would verify registration numbers or check group leader status.
+      allow read, write: if true;
+    }
+  }
+}

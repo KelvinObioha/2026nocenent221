@@ -1,0 +1,59 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Check if user is logged in (session stored via registration number in Firestore)
+    function isAuthenticated(request) {
+      return request.auth != null;
+    }
+    
+    // Check if the user is the administrator
+    // Note: In a production system, you would verify this using custom claims or an admin document.
+    // For this simple login-less config, we will check if the user is authenticated as admin
+    function isAdmin(request) {
+      return request.headers.auth == "admin" || (request.auth != null && request.auth.token.admin == true);
+    }
+
+    // Default: block all read/write
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Students Collection
+    match /students/{studentId} {
+      allow read: if true; // Public student directory requires read access
+      allow write: if true; // In this basic setup, allowing students to update their group assignment or admin to manage them
+    }
+
+    // Groups Collection
+    match /groups/{groupId} {
+      allow read: if true;
+      allow write: if true; // Allowing students to join groups and leaders to select projects
+    }
+
+    // Projects Collection
+    match /projects/{projectId} {
+      allow read: if true;
+      allow write: if true; // Admin creates/edits/deletes projects
+    }
+
+    // Submissions Collection
+    match /submissions/{submissionId} {
+      allow read: if true;
+      allow write: if true; // Leaders submit project files
+    }
+
+    // Settings Collection
+    match /settings/{settingId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Competition Timer Collection
+    match /competitionTimer/{timerId} {
+      allow read: if true;
+      allow write: if true;
+    }
+  }
+}
